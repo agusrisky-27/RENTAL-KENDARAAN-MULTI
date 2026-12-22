@@ -5,7 +5,18 @@ use Doctrine\ORM\EntityManager;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-define('JWT_SECRET', 'rental_kendaraan_secret_key_itb_stikom_bali_2024');
+// Kunci JWT wajib dari environment. Tidak ada nilai cadangan, supaya kunci tidak ikut ter-commit.
+$jwtSecret = (string) getenv('JWT_SECRET');
+if (strlen($jwtSecret) < 32) {
+    http_response_code(500);
+    header('Content-Type: application/json');
+    echo json_encode([
+        'success' => false,
+        'message' => 'Environment variable JWT_SECRET belum diisi atau kurang dari 32 karakter.',
+    ]);
+    exit(1);
+}
+define('JWT_SECRET', $jwtSecret);
 define('JWT_EXPIRE', 86400);
 
 function getEM(): EntityManager
