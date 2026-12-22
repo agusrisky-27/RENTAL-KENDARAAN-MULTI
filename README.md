@@ -38,6 +38,24 @@ REST API untuk mengelola rental kendaraan: user, kendaraan, pelanggan, transaksi
 
 API tersedia di `http://127.0.0.1:8000/api`.
 
+## Membuat admin pertama
+
+Setiap akun baru memiliki role `staff`. Daftarkan akun lebih dulu:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/register \
+  -H "Content-Type: application/json" \
+  -d '{"nama":"Admin","email":"admin@example.com","password":"ganti-password-ini"}'
+```
+
+Lalu ubah role akun itu lewat MySQL:
+
+```sql
+UPDATE users SET role = 'admin' WHERE email = 'admin@example.com';
+```
+
+Login setelah role diubah, karena role tersimpan di dalam token. Admin berikutnya bisa diatur lewat `PUT /api/users/{id}`.
+
 ## Memakai token
 
 `POST /api/login` dengan `email` dan `password` mengembalikan token yang berlaku 24 jam. Kirim token itu di setiap permintaan lain:

@@ -16,7 +16,7 @@ class UserController extends BaseController
         $u->setNama($b['nama']);
         $u->setEmail($b['email']);
         $u->setPassword(password_hash($b['password'], PASSWORD_BCRYPT));
-        $u->setRole($b['role'] ?? 'staff');
+        $u->setRole('staff'); // role hanya boleh diubah admin lewat PUT /api/users/{id}
 
         $this->em->persist($u);
         $this->em->flush();
