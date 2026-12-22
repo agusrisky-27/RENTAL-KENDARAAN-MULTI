@@ -67,10 +67,10 @@ class User extends \App\Entity\User implements \Doctrine\ORM\Proxy\Proxy
     public function __sleep()
     {
         if ($this->__isInitialized__) {
-            return ['__isInitialized__', '' . "\0" . 'App\\Entity\\User' . "\0" . 'idUser', '' . "\0" . 'App\\Entity\\User' . "\0" . 'nama', '' . "\0" . 'App\\Entity\\User' . "\0" . 'email', '' . "\0" . 'App\\Entity\\User' . "\0" . 'password', '' . "\0" . 'App\\Entity\\User' . "\0" . 'role', '' . "\0" . 'App\\Entity\\User' . "\0" . 'createdAt', '' . "\0" . 'App\\Entity\\User' . "\0" . 'updatedAt', '' . "\0" . 'App\\Entity\\User' . "\0" . 'transaksi'];
+            return ['__isInitialized__', '' . "\0" . 'App\\Entity\\User' . "\0" . 'id', '' . "\0" . 'App\\Entity\\User' . "\0" . 'nama', '' . "\0" . 'App\\Entity\\User' . "\0" . 'email', '' . "\0" . 'App\\Entity\\User' . "\0" . 'password', '' . "\0" . 'App\\Entity\\User' . "\0" . 'role'];
         }
 
-        return ['__isInitialized__', '' . "\0" . 'App\\Entity\\User' . "\0" . 'idUser', '' . "\0" . 'App\\Entity\\User' . "\0" . 'nama', '' . "\0" . 'App\\Entity\\User' . "\0" . 'email', '' . "\0" . 'App\\Entity\\User' . "\0" . 'password', '' . "\0" . 'App\\Entity\\User' . "\0" . 'role', '' . "\0" . 'App\\Entity\\User' . "\0" . 'createdAt', '' . "\0" . 'App\\Entity\\User' . "\0" . 'updatedAt', '' . "\0" . 'App\\Entity\\User' . "\0" . 'transaksi'];
+        return ['__isInitialized__', '' . "\0" . 'App\\Entity\\User' . "\0" . 'id', '' . "\0" . 'App\\Entity\\User' . "\0" . 'nama', '' . "\0" . 'App\\Entity\\User' . "\0" . 'email', '' . "\0" . 'App\\Entity\\User' . "\0" . 'password', '' . "\0" . 'App\\Entity\\User' . "\0" . 'role'];
     }
 
     /**
@@ -180,12 +180,16 @@ class User extends \App\Entity\User implements \Doctrine\ORM\Proxy\Proxy
     /**
      * {@inheritDoc}
      */
-    public function onPreUpdate(): void
+    public function getId(): ?int
     {
+        if ($this->__isInitialized__ === false) {
+            return (int)  parent::getId();
+        }
 
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'onPreUpdate', []);
 
-        parent::onPreUpdate();
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getId', []);
+
+        return parent::getId();
     }
 
     /**
@@ -193,10 +197,6 @@ class User extends \App\Entity\User implements \Doctrine\ORM\Proxy\Proxy
      */
     public function getIdUser(): ?int
     {
-        if ($this->__isInitialized__ === false) {
-            return (int)  parent::getIdUser();
-        }
-
 
         $this->__initializer__ && $this->__initializer__->__invoke($this, 'getIdUser', []);
 
@@ -250,78 +250,45 @@ class User extends \App\Entity\User implements \Doctrine\ORM\Proxy\Proxy
     /**
      * {@inheritDoc}
      */
-    public function getCreatedAt(): \DateTime
+    public function setNama(string $v)
     {
 
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getCreatedAt', []);
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setNama', [$v]);
 
-        return parent::getCreatedAt();
+        return parent::setNama($v);
     }
 
     /**
      * {@inheritDoc}
      */
-    public function getUpdatedAt(): \DateTime
+    public function setEmail(string $v)
     {
 
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getUpdatedAt', []);
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setEmail', [$v]);
 
-        return parent::getUpdatedAt();
+        return parent::setEmail($v);
     }
 
     /**
      * {@inheritDoc}
      */
-    public function getTransaksi(): \Doctrine\Common\Collections\Collection
+    public function setPassword(string $v)
     {
 
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getTransaksi', []);
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setPassword', [$v]);
 
-        return parent::getTransaksi();
+        return parent::setPassword($v);
     }
 
     /**
      * {@inheritDoc}
      */
-    public function setNama(string $nama): void
+    public function setRole(string $v)
     {
 
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setNama', [$nama]);
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setRole', [$v]);
 
-        parent::setNama($nama);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function setEmail(string $email): void
-    {
-
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setEmail', [$email]);
-
-        parent::setEmail($email);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function setPassword(string $pw): void
-    {
-
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setPassword', [$pw]);
-
-        parent::setPassword($pw);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function setRole(string $role): void
-    {
-
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setRole', [$role]);
-
-        parent::setRole($role);
+        return parent::setRole($v);
     }
 
     /**

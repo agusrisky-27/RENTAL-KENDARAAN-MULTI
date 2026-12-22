@@ -12,6 +12,13 @@ class PembayaranController extends BaseController
         $this->ok($data);
     }
 
+    public function show(int $id): void
+    {
+        $this->auth();
+        $p = $this->em->find(Pembayaran::class, $id) ?? $this->fail('Tidak ditemukan', 404);
+        $this->ok($p->toArray());
+    }
+
     public function store(): void
     {
         $this->auth();
@@ -37,10 +44,11 @@ class PembayaranController extends BaseController
             $t->getKendaraan()->setStatus('tersedia');
 
             $this->em->persist($pay);
-            $result[] = $pay->toArray();
+            $result[] = $pay;
         }
 
         $this->em->flush();
-        $this->ok($result, count($result) . ' pembayaran berhasil', 201);
+        // toArray setelah flush, supaya id sudah terisi
+        $this->ok(array_map(fn($pay) => $pay->toArray(), $result), count($result) . ' pembayaran berhasil', 201);
     }
 }

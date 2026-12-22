@@ -45,4 +45,39 @@ class UserController extends BaseController
         $users = array_map(fn($u) => $u->toArray(), $this->em->getRepository(User::class)->findAll());
         $this->ok($users);
     }
+
+    public function show(int $id): void
+    {
+        $this->adminOnly();
+        $u = $this->em->find(User::class, $id) ?? $this->fail('Tidak ditemukan', 404);
+        $this->ok($u->toArray());
+    }
+
+    public function update(int $id): void
+    {
+        $this->adminOnly();
+        $u = $this->em->find(User::class, $id) ?? $this->fail('Tidak ditemukan', 404);
+        $b = $this->body();
+
+        if (isset($b['email'])) {
+            $lain = $this->em->getRepository(User::class)->findOneBy(['email' => $b['email']]);
+            if ($lain && $lain !== $u) $this->fail('Email sudah ada', 409);
+            $u->setEmail($b['email']);
+        }
+        if (isset($b['nama']))       $u->setNama($b['nama']);
+        if (isset($b['role']))       $u->setRole($b['role']);
+        if (!empty($b['password']))  $u->setPassword(password_hash($b['password'], PASSWORD_BCRYPT));
+
+        $this->em->flush();
+        $this->ok($u->toArray(), 'User diupdate');
+    }
+
+    public function delete(int $id): void
+    {
+        $this->adminOnly();
+        $u = $this->em->find(User::class, $id) ?? $this->fail('Tidak ditemukan', 404);
+        $this->em->remove($u);
+        $this->em->flush();
+        $this->ok(null, 'User dihapus');
+    }
 }

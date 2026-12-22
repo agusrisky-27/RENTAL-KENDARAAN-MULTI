@@ -1,0 +1,13 @@
+# File sistem
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+
+# Rahasia dan log
+.env
+.env.*
+!.env.example
+*.log

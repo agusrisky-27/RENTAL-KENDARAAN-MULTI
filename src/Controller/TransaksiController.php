@@ -12,6 +12,13 @@ class TransaksiController extends BaseController
         $this->ok($data);
     }
 
+    public function show(int $id): void
+    {
+        $this->auth();
+        $t = $this->em->find(Transaksi::class, $id) ?? $this->fail('Tidak ditemukan', 404);
+        $this->ok($t->toArray());
+    }
+
     public function store(): void
     {
         $p = $this->auth();
@@ -33,7 +40,10 @@ class TransaksiController extends BaseController
 
             $tglSewa    = new \DateTime($item['tanggal_sewa']);
             $tglKembali = new \DateTime($item['tanggal_kembali']);
-            $lama       = (int) $tglSewa->diff($tglKembali)->days;
+            if ($tglKembali < $tglSewa) $this->fail('Tanggal kembali tidak boleh sebelum tanggal sewa', 422);
+
+            // Sewa dan kembali di hari yang sama dihitung 1 hari
+            $lama       = max(1, (int) $tglSewa->diff($tglKembali)->days);
             $total      = (float) $kendaraan->getHargaSewa() * $lama;
 
             $t = new Transaksi();
@@ -48,11 +58,12 @@ class TransaksiController extends BaseController
 
             $kendaraan->setStatus('disewa');
             $this->em->persist($t);
-            $result[] = $t->toArray();
+            $result[] = $t;
         }
 
         $this->em->flush();
-        $this->ok($result, count($result) . ' transaksi dibuat', 201);
+        // toArray setelah flush, supaya id sudah terisi
+        $this->ok(array_map(fn($t) => $t->toArray(), $result), count($result) . ' transaksi dibuat', 201);
     }
 
     public function update(int $id): void

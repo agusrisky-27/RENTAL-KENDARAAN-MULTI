@@ -12,6 +12,13 @@ class PelangganController extends BaseController
         $this->ok($data);
     }
 
+    public function show(int $id): void
+    {
+        $this->auth();
+        $p = $this->em->find(Pelanggan::class, $id) ?? $this->fail('Tidak ditemukan', 404);
+        $this->ok($p->toArray());
+    }
+
     public function store(): void
     {
         $this->auth();
@@ -34,11 +41,12 @@ class PelangganController extends BaseController
             $p->setNoHp($item['no_hp']);
             $p->setNomorIdentitas($item['nomor_identitas']);
             $this->em->persist($p);
-            $result[] = $p->toArray();
+            $result[] = $p;
         }
 
         $this->em->flush();
-        $this->ok($result, count($result) . ' pelanggan ditambahkan', 201);
+        // toArray setelah flush, supaya id sudah terisi
+        $this->ok(array_map(fn($p) => $p->toArray(), $result), count($result) . ' pelanggan ditambahkan', 201);
     }
 
     public function update(int $id): void
