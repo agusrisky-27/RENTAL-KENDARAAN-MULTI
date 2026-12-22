@@ -36,11 +36,12 @@ class KendaraanController extends BaseController
             $k->setHargaSewa((string) $item['harga_sewa']);
             $k->setStatus('tersedia');
             $this->em->persist($k);
-            $result[] = $k->toArray();
+            $result[] = $k;
         }
 
         $this->em->flush();
-        $this->ok($result, count($result) . ' kendaraan ditambahkan', 201);
+        // toArray setelah flush, supaya id sudah terisi
+        $this->ok(array_map(fn($k) => $k->toArray(), $result), count($result) . ' kendaraan ditambahkan', 201);
     }
 
     public function update(int $id): void

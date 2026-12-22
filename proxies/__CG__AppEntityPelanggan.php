@@ -67,10 +67,10 @@ class Pelanggan extends \App\Entity\Pelanggan implements \Doctrine\ORM\Proxy\Pro
     public function __sleep()
     {
         if ($this->__isInitialized__) {
-            return ['__isInitialized__', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'idPelanggan', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'nama', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'alamat', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'noHp', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'nomorIdentitas', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'createdAt', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'updatedAt', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'transaksi'];
+            return ['__isInitialized__', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'id', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'nama', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'alamat', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'noHp', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'nomorIdentitas'];
         }
 
-        return ['__isInitialized__', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'idPelanggan', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'nama', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'alamat', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'noHp', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'nomorIdentitas', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'createdAt', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'updatedAt', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'transaksi'];
+        return ['__isInitialized__', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'id', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'nama', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'alamat', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'noHp', '' . "\0" . 'App\\Entity\\Pelanggan' . "\0" . 'nomorIdentitas'];
     }
 
     /**
@@ -180,27 +180,16 @@ class Pelanggan extends \App\Entity\Pelanggan implements \Doctrine\ORM\Proxy\Pro
     /**
      * {@inheritDoc}
      */
-    public function onPreUpdate(): void
-    {
-
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'onPreUpdate', []);
-
-        parent::onPreUpdate();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function getIdPelanggan(): ?int
+    public function getId(): ?int
     {
         if ($this->__isInitialized__ === false) {
-            return (int)  parent::getIdPelanggan();
+            return (int)  parent::getId();
         }
 
 
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getIdPelanggan', []);
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getId', []);
 
-        return parent::getIdPelanggan();
+        return parent::getId();
     }
 
     /**
@@ -250,78 +239,45 @@ class Pelanggan extends \App\Entity\Pelanggan implements \Doctrine\ORM\Proxy\Pro
     /**
      * {@inheritDoc}
      */
-    public function getCreatedAt(): \DateTime
-    {
-
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getCreatedAt', []);
-
-        return parent::getCreatedAt();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function getUpdatedAt(): \DateTime
-    {
-
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getUpdatedAt', []);
-
-        return parent::getUpdatedAt();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function getTransaksi(): \Doctrine\Common\Collections\Collection
-    {
-
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getTransaksi', []);
-
-        return parent::getTransaksi();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function setNama(string $v): void
+    public function setNama(string $v)
     {
 
         $this->__initializer__ && $this->__initializer__->__invoke($this, 'setNama', [$v]);
 
-        parent::setNama($v);
+        return parent::setNama($v);
     }
 
     /**
      * {@inheritDoc}
      */
-    public function setAlamat(string $v): void
+    public function setAlamat(string $v)
     {
 
         $this->__initializer__ && $this->__initializer__->__invoke($this, 'setAlamat', [$v]);
 
-        parent::setAlamat($v);
+        return parent::setAlamat($v);
     }
 
     /**
      * {@inheritDoc}
      */
-    public function setNoHp(string $v): void
+    public function setNoHp(string $v)
     {
 
         $this->__initializer__ && $this->__initializer__->__invoke($this, 'setNoHp', [$v]);
 
-        parent::setNoHp($v);
+        return parent::setNoHp($v);
     }
 
     /**
      * {@inheritDoc}
      */
-    public function setNomorIdentitas(string $v): void
+    public function setNomorIdentitas(string $v)
     {
 
         $this->__initializer__ && $this->__initializer__->__invoke($this, 'setNomorIdentitas', [$v]);
 
-        parent::setNomorIdentitas($v);
+        return parent::setNomorIdentitas($v);
     }
 
     /**

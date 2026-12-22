@@ -67,10 +67,10 @@ class Kendaraan extends \App\Entity\Kendaraan implements \Doctrine\ORM\Proxy\Pro
     public function __sleep()
     {
         if ($this->__isInitialized__) {
-            return ['__isInitialized__', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'idKendaraan', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'namaKendaraan', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'merk', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'jenis', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'hargaSewa', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'status', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'createdAt', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'updatedAt', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'transaksi'];
+            return ['__isInitialized__', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'id', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'namaKendaraan', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'merk', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'jenis', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'hargaSewa', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'status'];
         }
 
-        return ['__isInitialized__', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'idKendaraan', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'namaKendaraan', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'merk', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'jenis', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'hargaSewa', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'status', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'createdAt', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'updatedAt', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'transaksi'];
+        return ['__isInitialized__', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'id', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'namaKendaraan', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'merk', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'jenis', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'hargaSewa', '' . "\0" . 'App\\Entity\\Kendaraan' . "\0" . 'status'];
     }
 
     /**
@@ -180,38 +180,27 @@ class Kendaraan extends \App\Entity\Kendaraan implements \Doctrine\ORM\Proxy\Pro
     /**
      * {@inheritDoc}
      */
-    public function onPreUpdate(): void
-    {
-
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'onPreUpdate', []);
-
-        parent::onPreUpdate();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function getIdKendaraan(): ?int
+    public function getId(): ?int
     {
         if ($this->__isInitialized__ === false) {
-            return (int)  parent::getIdKendaraan();
+            return (int)  parent::getId();
         }
 
 
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getIdKendaraan', []);
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getId', []);
 
-        return parent::getIdKendaraan();
+        return parent::getId();
     }
 
     /**
      * {@inheritDoc}
      */
-    public function getNamaKendaraan(): string
+    public function getNama(): string
     {
 
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getNamaKendaraan', []);
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getNama', []);
 
-        return parent::getNamaKendaraan();
+        return parent::getNama();
     }
 
     /**
@@ -261,45 +250,12 @@ class Kendaraan extends \App\Entity\Kendaraan implements \Doctrine\ORM\Proxy\Pro
     /**
      * {@inheritDoc}
      */
-    public function getCreatedAt(): \DateTime
+    public function setNama(string $v): void
     {
 
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getCreatedAt', []);
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setNama', [$v]);
 
-        return parent::getCreatedAt();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function getUpdatedAt(): \DateTime
-    {
-
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getUpdatedAt', []);
-
-        return parent::getUpdatedAt();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function getTransaksi(): \Doctrine\Common\Collections\Collection
-    {
-
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'getTransaksi', []);
-
-        return parent::getTransaksi();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function setNamaKendaraan(string $v): void
-    {
-
-        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setNamaKendaraan', [$v]);
-
-        parent::setNamaKendaraan($v);
+        parent::setNama($v);
     }
 
     /**
